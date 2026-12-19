@@ -10,15 +10,22 @@
 
 ## Window Tabs
 
-- **Board:** Live provider health overview, incidents, and status indicators.
+- **Board:** Live provider health overview, incidents, and status indicators. Provider cards show **Idle** (calls in the last 7 days but none in the active window) separately from **Not reporting** (no calls in the last 7 days). A model with no calls in the window is idle even when its 7-day baseline is small, and a card takes its lead from its most severe model, with a normal model outranking a still-learning one, so stale low-volume models (for example `fanout-test-model`) no longer hide an active healthy model ([PR #67](https://github.com/Trace-Fleet/tracefleet-health/pull/67)).
 - **Usage:** Per-provider cost, token, and plan-limit tracking with shared tabular column widths across provider summary rows. Bars on the Usage chart are clickable:
   - A bar covering **1 session** jumps straight to that session's timeline on the **Sessions** tab.
   - A bar covering **multiple sessions** opens a compact Omarchy-styled session picker popover sorted by the active metric (cost or tokens), with full keyboard navigation (`Left`/`Right`, `Up`/`Down`, `Enter`/`Space`, `Esc`).
   - Empty bars remain non-clickable.
-- **Sessions:** Per-session call list and waterfall timeline with fixed-width tabular columns for status, duration, calls, and timestamps.
-- **Fleet:** Stable provider ordering (`Claude`, `Grok`, `Codex`, `Gemini`, then any others by id) with equal-width 6-column metric grids across time windows.
+- **Sessions:** Per-session call list and waterfall timeline with fixed-width tabular columns for status, duration, calls, and timestamps. The **Provider** and **Status** filters are multi-select: each opens a compact Omarchy-styled menu that stays open while you toggle rows (for example `Running` + `Stuck`), an **All providers** / **All statuses** row clears the selection, and the button label reads the All label, the one selected name, the joined names when they fit, or "N selected". The menus support full keyboard navigation and dismissal, and `tracefleet-health sessions --provider` / `--status` accept comma-separated lists ([PR #66](https://github.com/Trace-Fleet/tracefleet-health/pull/66)). The time range stays single-select.
+- **Fleet:** Stable provider ordering (`Claude`, `Grok`, `Codex`, `Gemini`, then any others by id) with equal-width 6-column metric grids across time windows. It uses the same Idle / Not reporting split as the Board.
 - **Replay:** Fleet-incident scrubber and replay view.
 - **Layout:** All five tabs share `PageScrollView` with reserved vertical/horizontal scrollbar gutters and a consistent 24 px page frame.
+
+## Recently Shipped
+
+- [PR #66](https://github.com/Trace-Fleet/tracefleet-health/pull/66) (`cade701`): multi-select Provider and Status filters on Sessions.
+- [PR #67](https://github.com/Trace-Fleet/tracefleet-health/pull/67) (`074ae14`): low-volume models no longer hide provider cards; Idle split from Not reporting.
+- [PR #59](https://github.com/Trace-Fleet/tracefleet-health/pull/59) (`4e11815`): clickable Usage bars that jump to their sessions.
+- [PR #58](https://github.com/Trace-Fleet/tracefleet-health/pull/58) (`882b745`): Fleet Health layout polish.
 
 ## Documentation & Links
 
