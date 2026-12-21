@@ -2,6 +2,12 @@
 
 **TraceFleet Health** watches the AI providers a multi-agent fleet depends on (Grok, Claude, Codex, Gemini), reads their OpenTelemetry traces locally, keeps a rolling baseline per provider and model, and groups degraded runs into actionable incidents. It is a standalone Omarchy desktop app and panel plugin, and a sibling of [Trace-Fleet/tracefleet](https://github.com/Trace-Fleet/tracefleet).
 
+## Help
+
+- [Quick Start](https://github.com/Trace-Fleet/tracefleet-health/wiki/Quick-Start): from install to the Fleet Health window in 5 minutes.
+- [Quick Tips](https://github.com/Trace-Fleet/tracefleet-health/wiki/Quick-Tips): what each Board button does, and how to read a card.
+- [Full Help](https://github.com/Trace-Fleet/tracefleet-health/wiki/Full-Help): preferred provider, T3 tasks, handoffs, reviews, quotas, status feeds, and troubleshooting.
+
 ## Architecture
 
 - **Collector (`tracefleet-health-collector.service`):** Local systemd user service listening on `127.0.0.1:4318` (with fanout on `:4320`), recording spans, token usage, latency, and errors locally.
